@@ -1,0 +1,10 @@
+  <?php
+
+
+echo "Otro de SANCOR";
+echo "<br>";
+  $client = new SoapClient('http://server.biosoft-online.net:40080/pamimendoza/PamiMendozaAfiliadoConsulta.asmx?wsdl');
+  var_dump($client->__getTypes());
+
+
+  ?>

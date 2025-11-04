@@ -1,0 +1,34 @@
+<?php
+
+
+
+$soapClient = new SoapClient("http://x.esancorsalud.com.ar/apawe_ssa.aspx?wsdl"); //prueba
+$soapClient = new SoapClient("http://server.biosoft-online.net:40080/pamimendoza/PamiMendozaAfiliadoConsulta.asmx?wsdl"); //produccion
+
+$numero_credencial = "15557206991800";
+$cod_usu = "1098";
+$clave = "1098";
+
+
+$ap_param = array(
+'pParameters' =>  '<?xml version="1.0" encoding="iso-8859-1"?><Requerimiento><Bioquimico CodUsu="$cod_usu" Clave="$clave"/><Afiliado NroAfi="$numero_credencial"/></Requerimiento>');
+
+
+
+
+$info = $soapClient->__call("PamiMendozaAfiliadoConsulta", array($ap_param));
+echo "NOMBRE: ".$Nombreentidad = $info->PamiMendozaAfiliadoConsultaResult;ECHO "<BR>";
+
+ECHO "<BR>";
+
+ var_dump($info);
+
+unset($soapClient); 
+
+ 
+foreach ($resultado as $k => $v) {
+$c = $c.$v."*";
+}
+
+$r=  list($nombre, $apellido, $credencial,  $TipoDocumento, $nro_documento, $CUIL,  $NF, $fecha_nacimiento,  $Edad,  $sexo, $Parentesco,  $mensaje_display,  $NroPlan, $plan, $coseguro,  $CodigoPostal, $Localidad,  $Provincia, $ProvinciaDesc, $NivelPlan, $Saldo) = explode("*",$c);
+

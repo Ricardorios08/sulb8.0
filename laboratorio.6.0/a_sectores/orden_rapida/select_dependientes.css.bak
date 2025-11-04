@@ -1,0 +1,5 @@
+#demoDer { border:1px dashed; width:10px; background-color:#EAEAEA; text-align:center; }
+#demoIzq { border:1px dashed; width:10px; background-color:#EAEAEA; text-align:center; }
+#demoDer { float:right; }
+
+select { width:125px; }

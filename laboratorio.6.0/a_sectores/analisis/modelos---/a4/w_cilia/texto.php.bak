@@ -1,0 +1,19 @@
+<?php 
+
+
+ $sql1="SELECT * FROM convenio_practica_complejo where cod_practica = $nro_practica";
+$result1 = $db->Execute($sql1);
+
+$renglon1=$result1->fields["renglon1"];
+$renglon1_2=$result1->fields["renglon1_2"]; 
+$renglon1_3=$result1->fields["renglon1_3"]; 	
+$renglon1_4=$result1->fields["renglon1_4"]; 
+
+$renglon2=$result1->fields["renglon2"];
+$renglon2_2=$result1->fields["renglon2_2"]; 
+$renglon2_3=$result1->fields["renglon2_3"]; 	
+$renglon2_4=$result1->fields["renglon2_4"];
+
+
+
+

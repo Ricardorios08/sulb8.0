@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="iso-8859-1"?><Mensaje xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><EncabezadoMensaje><VersionMsj>1.0</VersionMsj><Rta><CodRtaGeneral>00</CodRtaGeneral><MensajeDisplay>OK, ASOCIADO HABILI-TADO                OK, ASOCIADO HABILI-TADO                P.2 210     NO GRAV..</MensajeDisplay><MensajePrinter>                 OSDE                 
+  Organizacion de Servicios Directos  
+             Empresarios              
+--------------------------------------
+          VERIFICAR ASOCIADO          
+--------------------------------------
+Nro.Referencia  : 98                  
+Nro. Transaccion: 326148              
+--------------------------------------
+Prestador: CALABRIGO MARIA TERESA - AB
+CUIT     : 27288092678                
+Nro.Terminal: 0840                    
+--------------------------------------
+Afiliado : 62632688401                
+Nombre: AGÜERO PIZARRO LUCAS SEBAST(M)
+Nro.Plan: 2 210  Cond.IVA: IVA Exento 
+Cobertura: Normal                     
+Fecha de Atencion: 18/12/2018         
+--------------------------------------
+                                      
+OK, ASOCIADO HABILI-TADO              
+  P.2 210     NO GRAV.                
+                                      
+--------------------------------------
+ESTA TRANSACCION NO QUEDA REGISTRADA  
+EN SU CUENTA CORRIENTE. ES SOLO PARA  
+CONSULTA. DEBE REALIZAR REGISTRACION  
+--------------------------------------
+   18/12/2018 09:51 PuntoSalud.com    
+</MensajePrinter><CodigoBarras>20181218IT326148</CodigoBarras><CodigoQR /></Rta><GeneradorRespuesta>30546741253</GeneradorRespuesta><NroReferencia>179326148</NroReferencia><NroReferenciaCancel /><TipoTransaccion>01A</TipoTransaccion><IdMsj>3391</IdMsj><InicioTrx><FechaTrx>20181218</FechaTrx><HoraTrx>011212</HoraTrx></InicioTrx><Terminal><TipoTerminal>PC</TipoTerminal><NumeroTerminal>1234</NumeroTerminal></Terminal><SetCaracteres /><Financiador><CodigoFinanciador>11</CodigoFinanciador><CuitFinanciador>30546741253</CuitFinanciador></Financiador><Prestador><CuitPrestador>27288092678</CuitPrestador><SucursalPrestador /><RazonSocial>CALABRIGO MARIA TERESA - ABMZA</RazonSocial><CodigoParaFinanciador>000054523</CodigoParaFinanciador><NroTransaccionInterno /></Prestador></EncabezadoMensaje><EncabezadoAtencion><Efector><TipoMatriculaEfector /><NroMatriculaEfector /><CuitEfector /></Efector><Prescriptor><FechaReceta /><ApellidoPrescriptor /><NombrePrescriptor /><ProvinciaPrescriptor /><TipoPrescriptor /><NroMatriculaPrescriptor /><CuitPrescriptor /><EspecialidadPrescriptor /><CodParaFinanciadorPrescriptor /></Prescriptor><Beneficiario><ApellidoBeneficiario>AG?ERO PIZARRO LUCAS SEBASTIAN</ApellidoBeneficiario><NombreBeneficiario /><Sexo>M</Sexo><FechaNacimiento>19930630</FechaNacimiento></Beneficiario><Credencial><NumeroCredencial>62632688401</NumeroCredencial><Track /><ModoIngreso /><PlanCredencial>2210</PlanCredencial><CondicionIVA>E</CondicionIVA></Credencial><CoberturaEspecial /><Preautorizacion><CodigoPreautorizacion /><FechaPreautorizacion /></Preautorizacion><Documentacion /><Atencion><FechaAtencion /><HoraAtencion /></Atencion><Diagnostico><CodDiagnostico /><DescripcionDiagnostico /><Nomenclador /></Diagnostico><CodFinalizacionTratamiento /><MensajeParaFinanciador /></EncabezadoAtencion><DetalleProcedimientos><NroItem /><CodPreautorizacion /><CodPrestacion /><CodAlternativo /><PiezaDental /><CaraDental /><TipoPrestacion>1</TipoPrestacion><ArancelPrestacion /><CantidadSolicitada /><CantidadAprobada /><SaldoPrestaciones /><DescripcionPrestacion /><Facturacion /><ImporteACargoAfiliado /><ImporteCobertura /><CodRta /><MensajeRta /><CodAutorizacion /><CodDiagnosticoPrestacion /><IVA /></DetalleProcedimientos></Mensaje>
+

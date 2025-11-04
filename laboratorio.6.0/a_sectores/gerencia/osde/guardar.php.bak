@@ -1,0 +1,170 @@
+<?php 
+include ("../../../conexiones/config.inc.php");
+
+
+ $Submit=$_REQUEST["Submit"];
+
+
+
+switch ($Submit){
+	case "GUARDAR":{
+		
+ 
+$usuario=$_REQUEST["usuario"];
+$prestador=$_POST["prestador"];
+$cuit=$_POST["cuit"];
+$sucursal=$_POST["sucursal"];
+$cuenta_abm=$_POST["cuenta_abm"];
+$contra=$_POST["contra"];
+
+
+$prefijo = substr($cuit,0,2);
+$dni= substr($cuit,2,8);
+$sufijo= substr($cuit,10,1);
+
+ $cuit1 = $prefijo."-".$dni."-".$sufijo;
+require_once("../../../nusoap/lib/nusoap.php");
+$wsdl='http://sistemadeordenes.com.ar/sulb/nusoap/lib/servicio_ordenes.php?wsdl';
+$client=new nusoap_client($wsdl, 'wsdl');  
+$param1=array('variable1'=>$cuit1); 
+$response= $client->call('cuenta_abm', $param1);
+$matri = $response;
+$leyenda = $matri;
+include ("../../../alertas/campo_informacion.php");
+
+
+$wsdl='http://sistemadeordenes.com.ar/sulb/nusoap/lib/servicio_ordenes.php?wsdl';
+$client=new nusoap_client($wsdl, 'wsdl');  
+$param1=array('variable1'=>$cuit1); 
+$response= $client->call('matricula_abm', $param1);
+ $cuenta_abm = $response;
+//$leyenda = $cuenta_abm;
+//include ("../../../alertas/campo_informacion.php");
+
+
+$wsdl='http://sistemadeordenes.com.ar/sulb/nusoap/lib/servicio_ordenes.php?wsdl';
+$client=new nusoap_client($wsdl, 'wsdl');  
+$param1=array('variable1'=>$cuit1); 
+$response= $client->call('nombre_abm', $param1);
+ $prestador = $response;
+//$leyenda = $cuenta_abm;
+//include ("../../../alertas/campo_informacion.php");
+
+
+
+
+
+
+
+if ($contra == "Civico05"){
+
+echo $sql = "INSERT INTO `datos_osde` (`cod_operacion`, `id`, `prestador`, `cuit`, `sucursal` , `cuenta_abm`) VALUES ('', '', '$prestador', '$cuit', '$sucursal' , '$cuenta_abm')";
+mysql_query($sql);
+
+}else{
+$leyenda = "CONTRASEÑA INCORRECTA";
+include ("../../../alertas/campo_informacion2.php");
+exit;
+}
+
+
+
+include ("datos_osde.php");	
+
+
+
+		BREAK;
+	}
+
+		case "BUSCAR":{
+
+ 
+ 
+$denominacion1=$_REQUEST["denominacion1"];
+$denominacion2=$_REQUEST["denominacion2"];
+$denominacion3=$_POST["denominacion3"];
+
+
+if (($denominacion1 != "") and ($denominacion2 == "") and ($denominacion3 == "")){
+///buscar por denominacion
+require_once("../../../nusoap/lib/nusoap.php");
+$wsdl='http://sistemadeordenes.com.ar/sulb/nusoap/lib/servicio_ordenes.php?wsdl';
+$client=new nusoap_client($wsdl, 'wsdl');  
+$param1=array('variable1'=>$denominacion1); 
+$response= $client->call('denominacion_abm', $param1);
+$matri = $response;
+
+$leyenda = $matri;
+include ("../../../alertas/campo_informacion.php");
+/////////////////////// fin buscar por denominacion
+}
+
+
+if (($denominacion2 != "") and ($denominacion1 == "") and ($denominacion3 == "")){
+///buscar por cuit:
+$prefijo = substr($denominacion2,0,2);
+$dni= substr($denominacion2,2,8);
+$sufijo= substr($denominacion2,10,1);
+
+$cuit1 = $prefijo."-".$dni."-".$sufijo;
+
+require_once("../../../nusoap/lib/nusoap.php");
+$wsdl='http://sistemadeordenes.com.ar/sulb/nusoap/lib/servicio_ordenes.php?wsdl';
+$client=new nusoap_client($wsdl, 'wsdl');  
+$param1=array('variable1'=>$cuit1); 
+$response= $client->call('cuenta_abm', $param1);
+$matri = $response;
+
+$leyenda = $matri;
+include ("../../../alertas/campo_informacion.php");
+/////////////////////// fin buscar por cuit
+}
+
+
+
+if (($denominacion3 != "") and ($denominacion1 == "") and ($denominacion2 == "")){
+///buscar por cuenta
+require_once("../../../nusoap/lib/nusoap.php");
+$wsdl='http://sistemadeordenes.com.ar/sulb/nusoap/lib/servicio_ordenes.php?wsdl';
+$client=new nusoap_client($wsdl, 'wsdl');  
+$param1=array('variable1'=>$denominacion3); 
+$response= $client->call('por_cuenta_abm', $param1);
+$matri = $response;
+
+$leyenda = $matri;
+include ("../../../alertas/campo_informacion.php");
+/////////////////////// fin buscar por cuenta
+}
+
+
+
+
+
+
+
+
+
+
+include ("datos_osde.php");	
+
+		
+		BREAK;
+	}
+
+	
+
+}
+
+
+
+
+
+exit;
+
+
+
+
+
+
+?>
+
